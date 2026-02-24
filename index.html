@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ML Education Arena</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&amp;family=Orbitron:wght@500;700;900&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes zoomIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(255,215,0,0.5); }
+      50% { box-shadow: 0 0 40px rgba(255,215,0,0.8); }
+    }
+    @keyframes slideIn {
+      from { transform: translateX(-100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    @keyframes correctPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    .zoom-in { animation: zoomIn 1.5s ease-out forwards; }
+    .pulse { animation: pulse 2s infinite; }
+    .float { animation: float 3s ease-in-out infinite; }
+    .glow { animation: glow 2s infinite; }
+    .slide-in { animation: slideIn 0.5s ease-out forwards; }
+    .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+    .shake { animation: shake 0.3s ease-in-out; }
+    .correct-pop { animation: correctPop 0.3s ease-out; }
+    .hero-card:hover { transform: scale(1.05) translateY(-10px); }
+    .hero-card { transition: all 0.3s ease; }
+    .glass-effect {
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,215,0,0.3);
+    }
+    .btn-ml {
+      background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+      border: 2px solid #fff;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+      transition: all 0.3s ease;
+    }
+    .btn-ml:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255,215,0,0.8);
+    }
+    .difficulty-easy { background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%); }
+    .difficulty-medium { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); }
+    .difficulty-hard { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full overflow-auto m-0 p-0">
+  <div id="app" class="w-full h-full" style="font-family: 'Orbitron', sans-serif;"><!-- Splash Screen -->
+   <div id="splash-screen" class="w-full h-full flex items-center justify-center bg-white">
+    <div class="text-center zoom-in">
+     <p class="text-2xl md:text-3xl font-bold text-gray-800 mb-4" style="font-family: 'Cinzel', serif;">Created by</p>
+     <h1 class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 mb-6" style="font-family: 'Cinzel', serif;">SUCI MEGA DIAN SARI</h1>
+     <p class="text-xl md:text-2xl text-gray-700" style="font-family: 'Cinzel', serif;">Duta Teknologi Kemendikdasmen</p>
+     <p class="text-xl md:text-2xl text-gray-700" style="font-family: 'Cinzel', serif;">Prov. Banten</p>
+     <div class="mt-8">
+      <div class="w-16 h-16 mx-auto border-4 border-purple-600 border-t-transparent rounded-full animate-spin"></div>
+     </div>
+    </div>
+   </div><!-- Main Menu -->
+   <div id="main-menu" class="w-full h-full hidden" style="background: url('https://i.imgur.com/ULWCp4n.png') center/cover no-repeat;">
+    <div class="w-full h-full bg-black/50 flex flex-col items-center justify-center p-4">
+     <h1 id="game-title" class="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 mb-8 text-center pulse" style="font-family: 'Cinzel', serif; text-shadow: 0 0 30px rgba(255,215,0,0.5);">ML EDUCATION ARENA</h1>
+     <div class="glass-effect rounded-2xl p-8 max-w-md w-full">
+      <div class="mb-6"><label class="block text-yellow-400 text-lg mb-2">Nama Pemain:</label> <input type="text" id="player-name" class="w-full px-4 py-3 rounded-lg bg-gray-900 border-2 border-yellow-500 text-white text-lg focus:outline-none focus:border-yellow-300" placeholder="Masukkan nama..." maxlength="20">
+      </div><button id="btn-start" class="btn-ml w-full py-4 rounded-xl text-xl font-bold text-gray-900 mb-4"> ⚔️ MULAI PETUALANGAN </button> <button id="btn-leaderboard" class="w-full py-3 rounded-xl text-lg font-bold text-yellow-400 border-2 border-yellow-400 hover:bg-yellow-400 hover:text-gray-900 transition-all"> 🏆 LEADERBOARD </button>
+     </div><button id="btn-music" class="mt-6 px-6 py-2 rounded-full bg-purple-600 text-white hover:bg-purple-500 transition-all"> 🎵 Musik: OFF </button>
+    </div>
+   </div><!-- Learning Objectives -->
+   <div id="objectives-screen" class="w-full h-full hidden" style="background: url('https://i.imgur.com/ULWCp4n.png') center/cover no-repeat;">
+    <div class="w-full h-full bg-black/60 flex flex-col items-center justify-center p-4">
+     <div class="glass-effect rounded-2xl p-8 max-w-2xl w-full slide-in">
+      <h2 class="text-3xl md:text-4xl font-bold text-yellow-400 text-center mb-6" style="font-family: 'Cinzel', serif;">📚 TUJUAN PEMBELAJARAN</h2>
+      <div class="space-y-4 text-white text-lg">
+       <div class="flex items-start gap-3 p-3 bg-gray-800/50 rounded-lg"><span class="text-2xl">🎯</span>
+        <p>Menguji dan meningkatkan pemahaman siswa terhadap berbagai mata pelajaran melalui permainan interaktif.</p>
+       </div>
+       <div class="flex items-start gap-3 p-3 bg-gray-800/50 rounded-lg"><span class="text-2xl">🧠</span>
+        <p>Melatih kemampuan berpikir cepat dan tepat dalam menjawab pertanyaan.</p>
+       </div>
+       <div class="flex items-start gap-3 p-3 bg-gray-800/50 rounded-lg"><span class="text-2xl">🤝</span>
+        <p>Menciptakan suasana belajar yang menyenangkan melalui ice breaking edukatif.</p>
+       </div>
+       <div class="flex items-start gap-3 p-3 bg-gray-800/50 rounded-lg"><span class="text-2xl">🏆</span>
+        <p>Memotivasi siswa untuk berkompetisi secara sehat dan meraih skor tertinggi.</p>
+       </div>
+      </div><button id="btn-to-heroes" class="btn-ml w-full py-4 rounded-xl text-xl font-bold text-gray-900 mt-8"> PILIH HERO ➡️ </button>
+     </div>
+    </div>
+   </div><!-- Hero Selection -->
+   <div id="hero-screen" class="w-full h-full hidden" style="background: url('https://i.imgur.com/ULWCp4n.png') center/cover no-repeat;">
+    <div class="w-full h-full bg-black/60 overflow-auto py-8 px-4">
+     <h2 class="text-3xl md:text-4xl font-bold text-yellow-400 text-center mb-2" style="font-family: 'Cinzel', serif;">⚔️ PILIH HERO-MU</h2>
+     <p class="text-white text-center mb-8">Setiap hero mewakili mata pelajaran yang berbeda</p>
+     <div class="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl mx-auto mb-8"><!-- Zilong -->
+      <div class="hero-card cursor-pointer glass-effect rounded-xl p-4 text-center" data-hero="Zilong" data-subject="Pendidikan Pancasila">
+       <div class="w-24 h-24 mx-auto mb-3 rounded-full overflow-hidden border-4 border-yellow-500 glow"><img src="https://i.imgur.com/ZsjL4og.jpeg" alt="Zilong" class="w-full h-full object-cover" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #ffd700, #ff8c00)'; this.alt='Zilong';">
+       </div>
+       <h3 class="text-xl font-bold text-yellow-400">ZILONG</h3>
+       <p class="text-sm text-gray-300">Pendidikan Pancasila</p><span class="text-2xl">🇮🇩</span>
+      </div><!-- Tigreal -->
+      <div class="hero-card cursor-pointer glass-effect rounded-xl p-4 text-center" data-hero="Tigreal" data-subject="Matematika">
+       <div class="w-24 h-24 mx-auto mb-3 rounded-full overflow-hidden border-4 border-blue-500"><img src="https://i.imgur.com/bsBwo5M.jpeg" alt="Tigreal" class="w-full h-full object-cover" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #3b82f6, #1d4ed8)'; this.alt='Tigreal';">
+       </div>
+       <h3 class="text-xl font-bold text-blue-400">TIGREAL</h3>
+       <p class="text-sm text-gray-300">Matematika</p><span class="text-2xl">🔢</span>
+      </div><!-- Lukas -->
+      <div class="hero-card cursor-pointer glass-effect rounded-xl p-4 text-center" data-hero="Lukas" data-subject="IPAS">
+       <div class="w-24 h-24 mx-auto mb-3 rounded-full overflow-hidden border-4 border-green-500"><img src="https://i.imgur.com/9JSj55g.jpeg" alt="Lukas" class="w-full h-full object-cover" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #22c55e, #15803d)'; this.alt='Lukas';">
+       </div>
+       <h3 class="text-xl font-bold text-green-400">LUKAS</h3>
+       <p class="text-sm text-gray-300">IPAS</p><span class="text-2xl">🔬</span>
+      </div><!-- Alucard -->
+      <div class="hero-card cursor-pointer glass-effect rounded-xl p-4 text-center" data-hero="Alucard" data-subject="Bahasa Indonesia">
+       <div class="w-24 h-24 mx-auto mb-3 rounded-full overflow-hidden border-4 border-red-500"><img src="https://i.imgur.com/2tGCvwq.jpeg" alt="Alucard" class="w-full h-full object-cover" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #ef4444, #b91c1c)'; this.alt='Alucard';">
+       </div>
+       <h3 class="text-xl font-bold text-red-400">ALUCARD</h3>
+       <p class="text-sm text-gray-300">Bahasa Indonesia</p><span class="text-2xl">📖</span>
+      </div><!-- Gatotkaca -->
+      <div class="hero-card cursor-pointer glass-effect rounded-xl p-4 text-center" data-hero="Gatotkaca" data-subject="Seni Rupa">
+       <div class="w-24 h-24 mx-auto mb-3 rounded-full overflow-hidden border-4 border-purple-500"><img src="https://i.imgur.com/PNRZcPY.jpeg" alt="Gatotkaca" class="w-full h-full object-cover" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #a855f7, #7e22ce)'; this.alt='Gatotkaca';">
+       </div>
+       <h3 class="text-xl font-bold text-purple-400">GATOTKACA</h3>
+       <p class="text-sm text-gray-300">Seni Rupa</p><span class="text-2xl">🎨</span>
+      </div><!-- Granger -->
+      <div class="hero-card cursor-pointer glass-effect rounded-xl p-4 text-center" data-hero="Granger" data-subject="Bahasa Inggris">
+       <div class="w-24 h-24 mx-auto mb-3 rounded-full overflow-hidden border-4 border-pink-500"><img src="https://i.imgur.com/3Jwapx0.jpeg" alt="Granger" class="w-full h-full object-cover" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #ec4899, #be185d)'; this.alt='Granger';">
+       </div>
+       <h3 class="text-xl font-bold text-pink-400">GRANGER</h3>
+       <p class="text-sm text-gray-300">Bahasa Inggris</p><span class="text-2xl">🌍</span>
+      </div>
+     </div>
+     <div id="selected-hero-info" class="glass-effect rounded-xl p-4 max-w-md mx-auto mb-4 hidden">
+      <p class="text-yellow-400 text-center text-lg">Hero terpilih: <span id="selected-hero-name" class="font-bold"></span></p>
+      <p class="text-white text-center">Mata Pelajaran: <span id="selected-subject" class="text-green-400"></span></p>
+     </div><button id="btn-to-difficulty" class="btn-ml block mx-auto py-4 px-12 rounded-xl text-xl font-bold text-gray-900 disabled:opacity-50 disabled:cursor-not-allowed" disabled> PILIH TINGKAT KESULITAN ➡️ </button>
+    </div>
+   </div><!-- Difficulty Selection -->
+   <div id="difficulty-screen" class="w-full h-full hidden" style="background: url('https://i.imgur.com/ULWCp4n.png') center/cover no-repeat;">
+    <div class="w-full h-full bg-black/60 flex flex-col items-center justify-center p-4">
+     <h2 class="text-3xl md:text-4xl font-bold text-yellow-400 text-center mb-8" style="font-family: 'Cinzel', serif;">⚡ PILIH TINGKAT KESULITAN</h2>
+     <div class="space-y-4 w-full max-w-md"><button class="difficulty-btn difficulty-easy w-full py-6 rounded-xl text-2xl font-bold text-white shadow-lg hover:scale-105 transition-all" data-difficulty="Mudah"> 😊 MUDAH <p class="text-sm font-normal mt-1">10 Soal • Waktu 30 detik/soal</p></button> <button class="difficulty-btn difficulty-medium w-full py-6 rounded-xl text-2xl font-bold text-white shadow-lg hover:scale-105 transition-all" data-difficulty="Sedang"> 🤔 SEDANG <p class="text-sm font-normal mt-1">10 Soal • Waktu 20 detik/soal</p></button> <button class="difficulty-btn difficulty-hard w-full py-6 rounded-xl text-2xl font-bold text-white shadow-lg hover:scale-105 transition-all" data-difficulty="Sulit"> 😤 SULIT <p class="text-sm font-normal mt-1">10 Soal • Waktu 15 detik/soal</p></button>
+     </div><button id="btn-back-hero" class="mt-8 px-8 py-3 rounded-xl text-lg text-yellow-400 border-2 border-yellow-400 hover:bg-yellow-400 hover:text-gray-900 transition-all"> ⬅️ Kembali Pilih Hero </button>
+    </div>
+   </div><!-- Game Arena -->
+   <div id="game-screen" class="w-full h-full hidden" style="background: url('https://i.imgur.com/ULWCp4n.png') center/cover no-repeat;">
+    <div class="w-full h-full bg-black/70 overflow-auto py-4 px-4"><!-- Game Header -->
+     <div class="glass-effect rounded-xl p-4 mb-4 flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-2">
+       <div id="game-hero-avatar" class="w-12 h-12 rounded-full border-2 border-yellow-500 overflow-hidden"><img src="" alt="Hero" class="w-full h-full object-cover" loading="lazy">
+       </div>
+       <div>
+        <p id="game-player-name" class="text-yellow-400 font-bold"></p>
+        <p id="game-subject" class="text-gray-300 text-sm"></p>
+       </div>
+      </div>
+      <div class="flex items-center gap-4">
+       <div class="text-center">
+        <p class="text-gray-400 text-xs">SKOR</p>
+        <p id="game-score" class="text-2xl font-bold text-yellow-400">0</p>
+       </div>
+       <div class="text-center">
+        <p class="text-gray-400 text-xs">SOAL</p>
+        <p id="game-question-num" class="text-2xl font-bold text-white">1/10</p>
+       </div>
+      </div>
+     </div><!-- Timer -->
+     <div class="mb-4">
+      <div class="flex justify-between text-white mb-1"><span>⏱️ Waktu</span> <span id="timer-text">30</span>
+      </div>
+      <div class="h-4 bg-gray-700 rounded-full overflow-hidden">
+       <div id="timer-bar" class="h-full bg-gradient-to-r from-green-500 to-yellow-500 transition-all duration-1000" style="width: 100%;"></div>
+      </div>
+     </div><!-- Question -->
+     <div class="glass-effect rounded-xl p-6 mb-4">
+      <p id="question-text" class="text-xl md:text-2xl text-white text-center font-bold"></p>
+     </div><!-- Options -->
+     <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+     </div><!-- Feedback -->
+     <div id="feedback" class="glass-effect rounded-xl p-4 text-center hidden">
+      <p id="feedback-text" class="text-xl font-bold"></p>
+     </div>
+    </div>
+   </div><!-- Result Screen -->
+   <div id="result-screen" class="w-full h-full hidden" style="background: url('https://i.imgur.com/ULWCp4n.png') center/cover no-repeat;">
+    <div class="w-full h-full bg-black/70 flex flex-col items-center justify-center p-4">
+     <div class="glass-effect rounded-2xl p-8 max-w-md w-full text-center">
+      <h2 class="text-3xl font-bold text-yellow-400 mb-4" style="font-family: 'Cinzel', serif;">🎮 PERMAINAN SELESAI!</h2>
+      <div id="result-hero-avatar" class="w-24 h-24 mx-auto mb-4 rounded-full border-4 border-yellow-500 overflow-hidden"><img src="" alt="Hero" class="w-full h-full object-cover" loading="lazy">
+      </div>
+      <p id="result-player" class="text-xl text-white mb-2"></p>
+      <p id="result-subject" class="text-gray-300 mb-4"></p>
+      <div class="bg-gray-800 rounded-xl p-6 mb-6">
+       <p class="text-gray-400">Skor Akhir</p>
+       <p id="result-score" class="text-5xl font-black text-yellow-400"></p>
+       <p id="result-correct" class="text-green-400 mt-2"></p>
+      </div>
+      <div id="result-rank" class="text-xl text-white mb-6"></div>
+      <div class="space-y-3"><button id="btn-play-again" class="btn-ml w-full py-4 rounded-xl text-xl font-bold text-gray-900"> 🔄 MAIN LAGI </button> <button id="btn-to-menu" class="w-full py-3 rounded-xl text-lg text-yellow-400 border-2 border-yellow-400 hover:bg-yellow-400 hover:text-gray-900 transition-all"> 🏠 MENU UTAMA </button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Leaderboard Screen -->
+   <div id="leaderboard-screen" class="w-full h-full hidden" style="background: url('https://i.imgur.com/ULWCp4n.png') center/cover no-repeat;">
+    <div class="w-full h-full bg-black/70 overflow-auto py-8 px-4">
+     <h2 class="text-3xl md:text-4xl font-bold text-yellow-400 text-center mb-8" style="font-family: 'Cinzel', serif;">🏆 LEADERBOARD</h2>
+     <div class="glass-effect rounded-xl p-4 max-w-2xl mx-auto mb-6">
+      <div id="leaderboard-list" class="space-y-2">
+       <p class="text-gray-400 text-center py-8">Belum ada data pemain</p>
+      </div>
+     </div><button id="btn-back-menu" class="btn-ml block mx-auto py-4 px-12 rounded-xl text-xl font-bold text-gray-900"> ⬅️ KEMBALI KE MENU </button>
+    </div>
+   </div>
+  </div>
+  <audio id="bg-music" loop><source src="https://github.com/Suci1788/musikku/raw/refs/heads/main/Ascension_of_the_Valiant.mp3" type="audio/mpeg">
+  </audio>
+  <script>
+    // Game State
+    let gameState = {
+      playerName: '',
+      selectedHero: null,
+      selectedSubject: null,
+      difficulty: null,
+      currentQuestion: 0,
+      score: 0,
+      correctAnswers: 0,
+      timeLeft: 30,
+      timerInterval: null,
+      questions: [],
+      leaderboardData: []
+    };
+
+    // Hero Images Map
+    const heroImages = {
+      'Zilong': 'https://i.imgur.com/ZsjL4og.jpeg',
+      'Tigreal': 'https://i.imgur.com/bsBwo5M.jpeg',
+      'Lukas': 'https://i.imgur.com/9JSj55g.jpeg',
+      'Alucard': 'https://i.imgur.com/2tGCvwq.jpeg',
+      'Gatotkaca': 'https://i.imgur.com/PNRZcPY.jpeg',
+      'Granger': 'https://i.imgur.com/3Jwapx0.jpeg'
+    };
+
+    // Questions Bank
+    const questionsBank = {
+      'Pendidikan Pancasila': {
+        'Mudah': [
+          { q: 'Berapa jumlah sila dalam Pancasila?', options: ['4', '5', '6', '7'], answer: '5' },
+          { q: 'Lambang negara Indonesia adalah?', options: ['Harimau', 'Garuda', 'Elang', 'Rajawali'], answer: 'Garuda' },
+          { q: 'Bunyi sila pertama Pancasila adalah?', options: ['Kemanusiaan yang adil', 'Ketuhanan Yang Maha Esa', 'Persatuan Indonesia', 'Keadilan sosial'], answer: 'Ketuhanan Yang Maha Esa' },
+          { q: 'Kapan Pancasila disahkan?', options: ['17 Agustus 1945', '18 Agustus 1945', '1 Juni 1945', '22 Juni 1945'], answer: '18 Agustus 1945' },
+          { q: 'Siapa penggali Pancasila?', options: ['Moh. Hatta', 'Soekarno', 'Soepomo', 'M. Yamin'], answer: 'Soekarno' },
+          { q: 'Lambang sila kedua adalah?', options: ['Bintang', 'Rantai', 'Pohon beringin', 'Kepala banteng'], answer: 'Rantai' },
+          { q: 'Warna bendera Indonesia adalah?', options: ['Merah Putih', 'Merah Kuning', 'Biru Putih', 'Hijau Putih'], answer: 'Merah Putih' },
+          { q: 'UUD 1945 disahkan pada tanggal?', options: ['17 Agustus 1945', '18 Agustus 1945', '1 Juni 1945', '22 Juni 1945'], answer: '18 Agustus 1945' },
+          { q: 'Bhinneka Tunggal Ika artinya?', options: ['Satu untuk semua', 'Berbeda-beda tetap satu', 'Bersatu kita teguh', 'Merdeka atau mati'], answer: 'Berbeda-beda tetap satu' },
+          { q: 'Lambang sila ketiga adalah?', options: ['Bintang', 'Rantai', 'Pohon beringin', 'Kepala banteng'], answer: 'Pohon beringin' }
+        ],
+        'Sedang': [
+          { q: 'Pidato lahirnya Pancasila disampaikan pada?', options: ['1 Juni 1945', '17 Agustus 1945', '18 Agustus 1945', '22 Juni 1945'], answer: '1 Juni 1945' },
+          { q: 'Rumusan Pancasila tercantum dalam?', options: ['Pembukaan UUD 1945', 'Batang tubuh UUD', 'Penjelasan UUD', 'Aturan tambahan'], answer: 'Pembukaan UUD 1945' },
+          { q: 'Makna rantai pada sila kedua adalah?', options: ['Kekuatan', 'Keadilan', 'Persatuan', 'Kemanusiaan'], answer: 'Kemanusiaan' },
+          { q: 'Sila yang mengandung nilai keadilan adalah?', options: ['Sila ke-1', 'Sila ke-3', 'Sila ke-4', 'Sila ke-5'], answer: 'Sila ke-5' },
+          { q: 'BPUPKI dibentuk pada?', options: ['29 April 1945', '1 Maret 1945', '28 Mei 1945', '1 Juni 1945'], answer: '29 April 1945' },
+          { q: 'Nilai yang terkandung dalam sila keempat adalah?', options: ['Ketuhanan', 'Kemanusiaan', 'Demokrasi', 'Keadilan'], answer: 'Demokrasi' },
+          { q: 'Lambang padi dan kapas melambangkan?', options: ['Kemakmuran', 'Persatuan', 'Keadilan sosial', 'Ketuhanan'], answer: 'Keadilan sosial' },
+          { q: 'Panitia Sembilan dibentuk untuk?', options: ['Menyusun UUD', 'Merumuskan dasar negara', 'Proklamasi', 'Membentuk pemerintahan'], answer: 'Merumuskan dasar negara' },
+          { q: 'Pengamalan Pancasila butir ke-1 sila pertama adalah?', options: ['Percaya kepada Tuhan', 'Hormat pada sesama', 'Cinta tanah air', 'Gotong royong'], answer: 'Percaya kepada Tuhan' },
+          { q: 'Kepala banteng melambangkan sila?', options: ['Pertama', 'Kedua', 'Ketiga', 'Keempat'], answer: 'Keempat' }
+        ],
+        'Sulit': [
+          { q: 'Piagam Jakarta ditandatangani pada?', options: ['1 Juni 1945', '22 Juni 1945', '17 Agustus 1945', '18 Agustus 1945'], answer: '22 Juni 1945' },
+          { q: 'Siapa ketua PPKI?', options: ['Moh. Hatta', 'Soekarno', 'Soepomo', 'M. Yamin'], answer: 'Soekarno' },
+          { q: 'Perubahan Piagam Jakarta menjadi Pembukaan UUD 1945 terjadi karena?', options: ['Keberatan tokoh Indonesia Timur', 'Tekanan Jepang', 'Permintaan rakyat', 'Usulan Belanda'], answer: 'Keberatan tokoh Indonesia Timur' },
+          { q: 'Pancasila sebagai dasar negara tercantum dalam Pembukaan UUD 1945 alinea ke?', options: ['Pertama', 'Kedua', 'Ketiga', 'Keempat'], answer: 'Keempat' },
+          { q: 'Fungsi Pancasila sebagai pandangan hidup bangsa berarti?', options: ['Landasan hukum', 'Pedoman tingkah laku', 'Sistem pemerintahan', 'Ideologi politik'], answer: 'Pedoman tingkah laku' },
+          { q: 'Tokoh yang mengusulkan nama Pancasila adalah?', options: ['M. Yamin', 'Soepomo', 'Soekarno', 'Moh. Hatta'], answer: 'Soekarno' },
+          { q: 'Makna hierarki piramidal Pancasila adalah?', options: ['Urutan kepentingan', 'Sila tidak terpisahkan', 'Urutan rumusan', 'Tingkat kesakralan'], answer: 'Sila tidak terpisahkan' },
+          { q: 'Dimensi realitas Pancasila mengandung arti?', options: ['Cita-cita ideal', 'Nilai-nilai nyata', 'Harapan masa depan', 'Warisan sejarah'], answer: 'Nilai-nilai nyata' },
+          { q: 'Hari Kesaktian Pancasila diperingati setiap?', options: ['1 Juni', '17 Agustus', '1 Oktober', '10 November'], answer: '1 Oktober' },
+          { q: 'Pancasila sebagai ideologi terbuka berarti?', options: ['Dapat diganti', 'Dapat dikembangkan', 'Tidak final', 'Fleksibel'], answer: 'Dapat dikembangkan' }
+        ]
+      },
+      'Matematika': {
+        'Mudah': [
+          { q: '5 + 7 = ?', options: ['10', '11', '12', '13'], answer: '12' },
+          { q: '15 - 8 = ?', options: ['5', '6', '7', '8'], answer: '7' },
+          { q: '6 × 4 = ?', options: ['20', '22', '24', '26'], answer: '24' },
+          { q: '36 ÷ 6 = ?', options: ['4', '5', '6', '7'], answer: '6' },
+          { q: 'Berapa hasil dari 9 × 9?', options: ['72', '81', '90', '99'], answer: '81' },
+          { q: '100 - 45 = ?', options: ['45', '55', '65', '75'], answer: '55' },
+          { q: '8 + 9 + 3 = ?', options: ['18', '19', '20', '21'], answer: '20' },
+          { q: 'Berapa 1/2 dari 20?', options: ['5', '10', '15', '20'], answer: '10' },
+          { q: '7 × 8 = ?', options: ['54', '56', '58', '60'], answer: '56' },
+          { q: 'Akar kuadrat dari 49 adalah?', options: ['5', '6', '7', '8'], answer: '7' }
+        ],
+        'Sedang': [
+          { q: '125 ÷ 5 = ?', options: ['20', '25', '30', '35'], answer: '25' },
+          { q: 'Berapa 25% dari 80?', options: ['15', '20', '25', '30'], answer: '20' },
+          { q: '(8 + 4) × 3 = ?', options: ['32', '34', '36', '38'], answer: '36' },
+          { q: 'Luas persegi dengan sisi 9 cm adalah?', options: ['72 cm²', '81 cm²', '90 cm²', '99 cm²'], answer: '81 cm²' },
+          { q: 'Keliling lingkaran dengan diameter 14 cm adalah? (π=22/7)', options: ['42 cm', '44 cm', '46 cm', '48 cm'], answer: '44 cm' },
+          { q: '3² + 4² = ?', options: ['21', '23', '25', '27'], answer: '25' },
+          { q: 'Berapa 1/4 + 1/2?', options: ['1/2', '3/4', '2/3', '5/6'], answer: '3/4' },
+          { q: 'Rata-rata dari 10, 15, 20, 25, 30 adalah?', options: ['18', '20', '22', '24'], answer: '20' },
+          { q: 'Volume kubus dengan rusuk 5 cm adalah?', options: ['100 cm³', '125 cm³', '150 cm³', '175 cm³'], answer: '125 cm³' },
+          { q: '√144 = ?', options: ['10', '11', '12', '13'], answer: '12' }
+        ],
+        'Sulit': [
+          { q: 'Jika 2x + 5 = 17, maka x = ?', options: ['4', '5', '6', '7'], answer: '6' },
+          { q: 'Berapa hasil dari 2³ × 3²?', options: ['64', '72', '80', '88'], answer: '72' },
+          { q: 'FPB dari 48 dan 60 adalah?', options: ['6', '8', '10', '12'], answer: '12' },
+          { q: 'KPK dari 12 dan 18 adalah?', options: ['24', '30', '36', '42'], answer: '36' },
+          { q: 'Luas segitiga dengan alas 12 cm dan tinggi 8 cm?', options: ['42 cm²', '46 cm²', '48 cm²', '50 cm²'], answer: '48 cm²' },
+          { q: 'Nilai dari 5! adalah?', options: ['100', '110', '120', '130'], answer: '120' },
+          { q: 'Jika a:b = 3:4 dan a+b = 35, maka a = ?', options: ['12', '15', '18', '21'], answer: '15' },
+          { q: 'Berapa 0.125 dalam bentuk pecahan?', options: ['1/4', '1/6', '1/8', '1/10'], answer: '1/8' },
+          { q: 'Gradien garis y = 3x - 2 adalah?', options: ['1', '2', '3', '-2'], answer: '3' },
+          { q: 'Nilai x dalam persamaan 3(x-2) = 15 adalah?', options: ['5', '6', '7', '8'], answer: '7' }
+        ]
+      },
+      'IPAS': {
+        'Mudah': [
+          { q: 'Planet terdekat dengan matahari adalah?', options: ['Venus', 'Merkurius', 'Mars', 'Bumi'], answer: 'Merkurius' },
+          { q: 'Air mendidih pada suhu?', options: ['80°C', '90°C', '100°C', '110°C'], answer: '100°C' },
+          { q: 'Hewan yang bernapas dengan insang adalah?', options: ['Katak', 'Ikan', 'Kucing', 'Burung'], answer: 'Ikan' },
+          { q: 'Matahari terbit dari arah?', options: ['Barat', 'Timur', 'Utara', 'Selatan'], answer: 'Timur' },
+          { q: 'Bagian tumbuhan yang berfungsi menyerap air adalah?', options: ['Daun', 'Batang', 'Akar', 'Bunga'], answer: 'Akar' },
+          { q: 'Hewan pemakan daging disebut?', options: ['Herbivora', 'Karnivora', 'Omnivora', 'Insektivora'], answer: 'Karnivora' },
+          { q: 'Gas yang kita hirup untuk bernapas adalah?', options: ['Nitrogen', 'Oksigen', 'Karbon dioksida', 'Hidrogen'], answer: 'Oksigen' },
+          { q: 'Proses berubahnya air menjadi uap disebut?', options: ['Kondensasi', 'Evaporasi', 'Presipitasi', 'Sublimasi'], answer: 'Evaporasi' },
+          { q: 'Satelit alami Bumi adalah?', options: ['Matahari', 'Mars', 'Bulan', 'Venus'], answer: 'Bulan' },
+          { q: 'Tulang yang melindungi otak adalah?', options: ['Rusuk', 'Tengkorak', 'Tulang belakang', 'Tulang dada'], answer: 'Tengkorak' }
+        ],
+        'Sedang': [
+          { q: 'Proses pembuatan makanan pada tumbuhan disebut?', options: ['Respirasi', 'Fotosintesis', 'Transpirasi', 'Fermentasi'], answer: 'Fotosintesis' },
+          { q: 'Lapisan atmosfer tempat pesawat terbang adalah?', options: ['Troposfer', 'Stratosfer', 'Mesosfer', 'Termosfer'], answer: 'Stratosfer' },
+          { q: 'Organ pencernaan yang mencampur makanan dengan enzim adalah?', options: ['Mulut', 'Lambung', 'Usus halus', 'Usus besar'], answer: 'Lambung' },
+          { q: 'Jenis batuan yang terbentuk dari magma adalah?', options: ['Sedimen', 'Beku', 'Metamorf', 'Kapur'], answer: 'Beku' },
+          { q: 'Energi yang tersimpan dalam makanan disebut?', options: ['Kinetik', 'Potensial', 'Kimia', 'Listrik'], answer: 'Kimia' },
+          { q: 'Planet terbesar di tata surya adalah?', options: ['Saturnus', 'Uranus', 'Jupiter', 'Neptunus'], answer: 'Jupiter' },
+          { q: 'Proses perubahan ulat menjadi kupu-kupu disebut?', options: ['Mutasi', 'Metamorfosis', 'Evolusi', 'Adaptasi'], answer: 'Metamorfosis' },
+          { q: 'Alat untuk mengukur suhu adalah?', options: ['Barometer', 'Termometer', 'Higrometer', 'Anemometer'], answer: 'Termometer' },
+          { q: 'Jaringan yang menghubungkan otot dengan tulang adalah?', options: ['Ligamen', 'Tendon', 'Kartilago', 'Sendi'], answer: 'Tendon' },
+          { q: 'Sumber energi utama bagi kehidupan di Bumi adalah?', options: ['Bulan', 'Bintang', 'Matahari', 'Planet'], answer: 'Matahari' }
+        ],
+        'Sulit': [
+          { q: 'Organel sel yang berfungsi sebagai pusat energi adalah?', options: ['Nukleus', 'Ribosom', 'Mitokondria', 'Vakuola'], answer: 'Mitokondria' },
+          { q: 'Hukum kekekalan energi dikemukakan oleh?', options: ['Newton', 'Einstein', 'Joule', 'Watt'], answer: 'Joule' },
+          { q: 'Proses nitrogen diubah menjadi senyawa yang dapat diserap tanaman disebut?', options: ['Nitrifikasi', 'Denitrifikasi', 'Amonifikasi', 'Fiksasi nitrogen'], answer: 'Fiksasi nitrogen' },
+          { q: 'Lapisan ozon terletak di?', options: ['Troposfer', 'Stratosfer', 'Mesosfer', 'Eksosfer'], answer: 'Stratosfer' },
+          { q: 'Teori evolusi dikemukakan oleh?', options: ['Mendel', 'Darwin', 'Lamarck', 'Wallace'], answer: 'Darwin' },
+          { q: 'Satuan SI untuk gaya adalah?', options: ['Joule', 'Watt', 'Newton', 'Pascal'], answer: 'Newton' },
+          { q: 'DNA pertama kali diisolasi oleh?', options: ['Watson', 'Crick', 'Miescher', 'Franklin'], answer: 'Miescher' },
+          { q: 'Efek rumah kaca terutama disebabkan oleh?', options: ['Oksigen', 'Nitrogen', 'Karbon dioksida', 'Hidrogen'], answer: 'Karbon dioksida' },
+          { q: 'Organ yang menghasilkan insulin adalah?', options: ['Hati', 'Ginjal', 'Pankreas', 'Lambung'], answer: 'Pankreas' },
+          { q: 'Golongan darah ditemukan oleh?', options: ['Landsteiner', 'Pasteur', 'Koch', 'Fleming'], answer: 'Landsteiner' }
+        ]
+      },
+      'Bahasa Indonesia': {
+        'Mudah': [
+          { q: 'Kata yang memiliki makna sebenarnya disebut?', options: ['Konotasi', 'Denotasi', 'Sinonim', 'Antonim'], answer: 'Denotasi' },
+          { q: 'Lawan kata dari "besar" adalah?', options: ['Tinggi', 'Panjang', 'Kecil', 'Luas'], answer: 'Kecil' },
+          { q: 'Tanda baca di akhir kalimat tanya adalah?', options: ['Titik', 'Koma', 'Tanda seru', 'Tanda tanya'], answer: 'Tanda tanya' },
+          { q: 'Kata "berlari" termasuk jenis kata?', options: ['Kata benda', 'Kata kerja', 'Kata sifat', 'Kata keterangan'], answer: 'Kata kerja' },
+          { q: 'Sinonim dari "cantik" adalah?', options: ['Jelek', 'Indah', 'Buruk', 'Rusak'], answer: 'Indah' },
+          { q: 'Huruf kapital digunakan untuk?', options: ['Awal kalimat', 'Tengah kalimat', 'Akhir kalimat', 'Setiap kata'], answer: 'Awal kalimat' },
+          { q: 'Kata "rumah" termasuk jenis?', options: ['Kata kerja', 'Kata benda', 'Kata sifat', 'Kata ganti'], answer: 'Kata benda' },
+          { q: 'Kalimat yang berisi perintah disebut?', options: ['Kalimat tanya', 'Kalimat berita', 'Kalimat perintah', 'Kalimat seru'], answer: 'Kalimat perintah' },
+          { q: 'Antonim dari "gelap" adalah?', options: ['Malam', 'Siang', 'Terang', 'Hitam'], answer: 'Terang' },
+          { q: 'Tanda koma digunakan untuk?', options: ['Akhir kalimat', 'Memisahkan unsur', 'Awal paragraf', 'Tanda seru'], answer: 'Memisahkan unsur' }
+        ],
+        'Sedang': [
+          { q: 'Paragraf yang gagasan utamanya di awal disebut?', options: ['Induktif', 'Deduktif', 'Campuran', 'Naratif'], answer: 'Deduktif' },
+          { q: 'Majas yang membandingkan menggunakan "seperti" adalah?', options: ['Metafora', 'Simile', 'Hiperbola', 'Personifikasi'], answer: 'Simile' },
+          { q: 'Kata tidak baku dari "aktif" adalah?', options: ['Aktip', 'Aqtif', 'Aktive', 'Aktief'], answer: 'Aktip' },
+          { q: 'Unsur intrinsik cerpen meliputi?', options: ['Penerbit', 'Tema', 'Harga', 'Jumlah halaman'], answer: 'Tema' },
+          { q: 'Kalimat majemuk setara ditandai dengan kata?', options: ['Yang', 'Karena', 'Dan', 'Sehingga'], answer: 'Dan' },
+          { q: 'Sudut pandang orang pertama ditandai dengan?', options: ['Dia', 'Mereka', 'Aku', 'Kamu'], answer: 'Aku' },
+          { q: 'Kata serapan dari bahasa Inggris adalah?', options: ['Meja', 'Televisi', 'Kursi', 'Buku'], answer: 'Televisi' },
+          { q: 'Jenis karangan yang menceritakan kejadian disebut?', options: ['Deskripsi', 'Narasi', 'Eksposisi', 'Argumentasi'], answer: 'Narasi' },
+          { q: 'Imbuhan yang membentuk kata kerja adalah?', options: ['ke-an', 'pe-an', 'me-', 'se-'], answer: 'me-' },
+          { q: 'Konjungsi yang menyatakan sebab adalah?', options: ['Tetapi', 'Dan', 'Karena', 'Atau'], answer: 'Karena' }
+        ],
+        'Sulit': [
+          { q: 'Majas yang menyatakan kebalikan dari maksud sebenarnya adalah?', options: ['Ironi', 'Litotes', 'Eufemisme', 'Sarkasme'], answer: 'Ironi' },
+          { q: 'Alur yang menceritakan peristiwa di masa lalu adalah?', options: ['Maju', 'Mundur', 'Campuran', 'Sorot balik'], answer: 'Sorot balik' },
+          { q: 'Kata yang dibentuk dari dua kata dasar disebut?', options: ['Kata turunan', 'Kata majemuk', 'Kata ulang', 'Kata serapan'], answer: 'Kata majemuk' },
+          { q: 'Gaya bahasa yang merendahkan diri disebut?', options: ['Hiperbola', 'Litotes', 'Ironi', 'Sarkasme'], answer: 'Litotes' },
+          { q: 'Unsur ekstrinsik karya sastra meliputi?', options: ['Tema', 'Alur', 'Latar belakang pengarang', 'Tokoh'], answer: 'Latar belakang pengarang' },
+          { q: 'Diksi adalah?', options: ['Pilihan kata', 'Tanda baca', 'Ejaan', 'Paragraf'], answer: 'Pilihan kata' },
+          { q: 'Kalimat efektif harus memiliki?', options: ['Banyak kata', 'Kejelasan makna', 'Kata asing', 'Kata kiasan'], answer: 'Kejelasan makna' },
+          { q: 'Prosa lama yang berisi nilai-nilai moral disebut?', options: ['Hikayat', 'Novel', 'Cerpen', 'Drama'], answer: 'Hikayat' },
+          { q: 'Enjambement dalam puisi adalah?', options: ['Rima akhir', 'Perloncatan baris', 'Majas', 'Diksi'], answer: 'Perloncatan baris' },
+          { q: 'Kohesi dalam paragraf berarti?', options: ['Kesatuan bentuk', 'Kepaduan makna', 'Kerapian', 'Panjang paragraf'], answer: 'Kesatuan bentuk' }
+        ]
+      },
+      'Seni Rupa': {
+        'Mudah': [
+          { q: 'Warna primer terdiri dari?', options: ['Hijau, ungu, oranye', 'Merah, kuning, biru', 'Hitam, putih, abu', 'Pink, coklat, krem'], answer: 'Merah, kuning, biru' },
+          { q: 'Alat untuk melukis dengan cat air adalah?', options: ['Pensil', 'Kuas', 'Krayon', 'Spidol'], answer: 'Kuas' },
+          { q: 'Garis lurus mendatar disebut garis?', options: ['Vertikal', 'Horizontal', 'Diagonal', 'Lengkung'], answer: 'Horizontal' },
+          { q: 'Seni rupa 3 dimensi memiliki?', options: ['Panjang dan lebar', 'Panjang, lebar, tinggi', 'Hanya panjang', 'Hanya lebar'], answer: 'Panjang, lebar, tinggi' },
+          { q: 'Warna yang dihasilkan dari campuran merah dan kuning?', options: ['Ungu', 'Hijau', 'Oranye', 'Coklat'], answer: 'Oranye' },
+          { q: 'Teknik mewarnai dengan titik-titik disebut?', options: ['Arsir', 'Pointilis', 'Blok', 'Gradasi'], answer: 'Pointilis' },
+          { q: 'Patung termasuk seni rupa?', options: ['1 dimensi', '2 dimensi', '3 dimensi', '4 dimensi'], answer: '3 dimensi' },
+          { q: 'Warna netral adalah?', options: ['Merah', 'Biru', 'Putih', 'Kuning'], answer: 'Putih' },
+          { q: 'Garis tegak lurus disebut garis?', options: ['Horizontal', 'Vertikal', 'Zigzag', 'Spiral'], answer: 'Vertikal' },
+          { q: 'Media untuk membuat kolase adalah?', options: ['Cat air', 'Potongan kertas/bahan', 'Pensil warna', 'Spidol'], answer: 'Potongan kertas/bahan' }
+        ],
+        'Sedang': [
+          { q: 'Teknik melukis dengan garis-garis sejajar disebut?', options: ['Pointilis', 'Arsir', 'Dusel', 'Blok'], answer: 'Arsir' },
+          { q: 'Prinsip seni rupa yang mengatur keseimbangan adalah?', options: ['Proporsi', 'Balance', 'Kontras', 'Irama'], answer: 'Balance' },
+          { q: 'Warna sekunder terdiri dari?', options: ['Merah, kuning, biru', 'Oranye, hijau, ungu', 'Hitam, putih, abu', 'Pink, krem, coklat'], answer: 'Oranye, hijau, ungu' },
+          { q: 'Seni rupa murni bertujuan untuk?', options: ['Kegunaan', 'Keindahan', 'Ekonomi', 'Teknologi'], answer: 'Keindahan' },
+          { q: 'Teknik cetak tinggi menggunakan?', options: ['Sablon', 'Cukil kayu', 'Stensil', 'Litografi'], answer: 'Cukil kayu' },
+          { q: 'Gelap terang dalam seni rupa disebut?', options: ['Tekstur', 'Warna', 'Value', 'Bentuk'], answer: 'Value' },
+          { q: 'Aliran seni yang menekankan emosi adalah?', options: ['Realisme', 'Ekspresionisme', 'Naturalisme', 'Kubisme'], answer: 'Ekspresionisme' },
+          { q: 'Seni rupa terapan adalah seni yang?', options: ['Hanya indah', 'Memiliki fungsi pakai', 'Abstrak', 'Tidak jelas'], answer: 'Memiliki fungsi pakai' },
+          { q: 'Perspektif satu titik hilang menghasilkan kesan?', options: ['Datar', 'Ruang/kedalaman', 'Tinggi', 'Lebar'], answer: 'Ruang/kedalaman' },
+          { q: 'Warna analogus adalah warna yang?', options: ['Berseberangan', 'Berdekatan di roda warna', 'Komplementer', 'Kontras'], answer: 'Berdekatan di roda warna' }
+        ],
+        'Sulit': [
+          { q: 'Pelukis Indonesia yang terkenal dengan gaya ekspresionisnya adalah?', options: ['Raden Saleh', 'Affandi', 'Basuki Abdullah', 'S. Sudjojono'], answer: 'Affandi' },
+          { q: 'Aliran kubisme dipelopori oleh?', options: ['Van Gogh', 'Picasso', 'Monet', 'Da Vinci'], answer: 'Picasso' },
+          { q: 'Teknik seni rupa dengan memanfaatkan cahaya dan bayangan disebut?', options: ['Sfumato', 'Chiaroscuro', 'Impasto', 'Fresco'], answer: 'Chiaroscuro' },
+          { q: 'Golden ratio dalam seni rupa bernilai?', options: ['1.414', '1.618', '2.236', '3.14'], answer: '1.618' },
+          { q: 'Seni lukis Bali yang terkenal adalah gaya?', options: ['Kamasan', 'Mooi Indie', 'Romantisme', 'Realisme'], answer: 'Kamasan' },
+          { q: 'Teknik melukis langsung pada plester basah disebut?', options: ['Encaustic', 'Tempera', 'Fresco', 'Gouache'], answer: 'Fresco' },
+          { q: 'Monalisa dilukis oleh?', options: ['Michelangelo', 'Leonardo da Vinci', 'Raphael', 'Botticelli'], answer: 'Leonardo da Vinci' },
+          { q: 'Aliran seni yang menggambarkan keindahan alam Indonesia zaman kolonial adalah?', options: ['Ekspresionisme', 'Kubisme', 'Mooi Indie', 'Abstraksionisme'], answer: 'Mooi Indie' },
+          { q: 'Tekstur semu dalam seni rupa adalah tekstur yang?', options: ['Bisa diraba', 'Hanya terlihat', 'Alami', 'Buatan'], answer: 'Hanya terlihat' },
+          { q: 'Komposisi asimetris memberikan kesan?', options: ['Formal', 'Dinamis', 'Statis', 'Kaku'], answer: 'Dinamis' }
+        ]
+      },
+      'Bahasa Inggris': {
+        'Mudah': [
+          { q: 'What is the English word for "buku"?', options: ['Pen', 'Book', 'Table', 'Chair'], answer: 'Book' },
+          { q: '"I am a student" means?', options: ['Saya guru', 'Saya siswa', 'Saya dokter', 'Saya petani'], answer: 'Saya siswa' },
+          { q: 'How do you say "terima kasih" in English?', options: ['Sorry', 'Please', 'Thank you', 'Excuse me'], answer: 'Thank you' },
+          { q: 'What color is the sky?', options: ['Red', 'Blue', 'Green', 'Yellow'], answer: 'Blue' },
+          { q: '"Cat" means?', options: ['Anjing', 'Burung', 'Kucing', 'Ikan'], answer: 'Kucing' },
+          { q: 'What day comes after Monday?', options: ['Sunday', 'Wednesday', 'Tuesday', 'Thursday'], answer: 'Tuesday' },
+          { q: '"Good morning" is used in the?', options: ['Evening', 'Night', 'Morning', 'Afternoon'], answer: 'Morning' },
+          { q: 'How many months in a year?', options: ['10', '11', '12', '13'], answer: '12' },
+          { q: '"Apple" is a?', options: ['Vegetable', 'Fruit', 'Meat', 'Drink'], answer: 'Fruit' },
+          { q: 'What is the opposite of "big"?', options: ['Tall', 'Small', 'Long', 'Wide'], answer: 'Small' }
+        ],
+        'Sedang': [
+          { q: 'Choose the correct sentence:', options: ['She go to school', 'She goes to school', 'She going to school', 'She gone to school'], answer: 'She goes to school' },
+          { q: '"They are playing football" is in what tense?', options: ['Simple present', 'Present continuous', 'Past tense', 'Future tense'], answer: 'Present continuous' },
+          { q: 'What is the past tense of "eat"?', options: ['Eated', 'Eaten', 'Ate', 'Eating'], answer: 'Ate' },
+          { q: '"Beautiful" is a/an?', options: ['Noun', 'Verb', 'Adjective', 'Adverb'], answer: 'Adjective' },
+          { q: 'Choose the correct plural: "One child, two ___"', options: ['Childs', 'Children', 'Childrens', 'Child'], answer: 'Children' },
+          { q: '"I have been waiting for an hour" uses?', options: ['Present perfect', 'Past perfect', 'Present perfect continuous', 'Past continuous'], answer: 'Present perfect continuous' },
+          { q: 'The synonym of "happy" is?', options: ['Sad', 'Angry', 'Joyful', 'Tired'], answer: 'Joyful' },
+          { q: '"Although" is used to show?', options: ['Addition', 'Contrast', 'Result', 'Time'], answer: 'Contrast' },
+          { q: 'Which is a countable noun?', options: ['Water', 'Rice', 'Book', 'Sugar'], answer: 'Book' },
+          { q: '"She sings beautifully." "Beautifully" is a/an?', options: ['Noun', 'Verb', 'Adjective', 'Adverb'], answer: 'Adverb' }
+        ],
+        'Sulit': [
+          { q: '"Had I known earlier, I would have come." This is a?', options: ['Zero conditional', 'First conditional', 'Second conditional', 'Third conditional'], answer: 'Third conditional' },
+          { q: 'Which sentence uses passive voice correctly?', options: ['The cake was ate', 'The cake was eaten', 'The cake is eat', 'The cake been eaten'], answer: 'The cake was eaten' },
+          { q: '"The man whose car was stolen..." The word "whose" is a?', options: ['Relative pronoun', 'Personal pronoun', 'Demonstrative pronoun', 'Reflexive pronoun'], answer: 'Relative pronoun' },
+          { q: '"She suggested that he study harder." Why "study" not "studies"?', options: ['Past tense', 'Subjunctive mood', 'Imperative', 'Error'], answer: 'Subjunctive mood' },
+          { q: 'Choose the correct reported speech: He said, "I am tired."', options: ['He said he is tired', 'He said he was tired', 'He said he were tired', 'He said he been tired'], answer: 'He said he was tired' },
+          { q: '"Not only did she win, but she also broke the record." This is?', options: ['Inversion', 'Passive voice', 'Reported speech', 'Conditional'], answer: 'Inversion' },
+          { q: 'The phrasal verb "put off" means?', options: ['To start', 'To postpone', 'To finish', 'To continue'], answer: 'To postpone' },
+          { q: '"Despite being tired, he continued working." "Despite" is followed by?', options: ['Verb', 'Noun/gerund', 'Adjective', 'Adverb'], answer: 'Noun/gerund' },
+          { q: '"By next year, I will have graduated." This is?', options: ['Future simple', 'Future continuous', 'Future perfect', 'Future perfect continuous'], answer: 'Future perfect' },
+          { q: '"The more you practice, the better you become" shows?', options: ['Comparison', 'Cause-effect', 'Parallel increase', 'Contrast'], answer: 'Parallel increase' }
+        ]
+      }
+    };
+
+    // Config
+    const defaultConfig = {
+      game_title: 'ML EDUCATION ARENA'
+    };
+
+    let config = { ...defaultConfig };
+
+    // Music control
+    let musicPlaying = false;
+    const bgMusic = document.getElementById('bg-music');
+
+    function toggleMusic() {
+      if (musicPlaying) {
+        bgMusic.pause();
+        document.getElementById('btn-music').textContent = '🎵 Musik: OFF';
+      } else {
+        bgMusic.play().catch(() => {});
+        document.getElementById('btn-music').textContent = '🎵 Musik: ON';
+      }
+      musicPlaying = !musicPlaying;
+    }
+
+    // Screen management
+    function showScreen(screenId) {
+      document.querySelectorAll('#app > div').forEach(div => div.classList.add('hidden'));
+      document.getElementById(screenId).classList.remove('hidden');
+    }
+
+    // Initialize Data SDK
+    const dataHandler = {
+      onDataChanged(data) {
+        gameState.leaderboardData = data.sort((a, b) => b.score - a.score);
+        updateLeaderboardDisplay();
+      }
+    };
+
+    function updateLeaderboardDisplay() {
+      const list = document.getElementById('leaderboard-list');
+      if (gameState.leaderboardData.length === 0) {
+        list.innerHTML = '<p class="text-gray-400 text-center py-8">Belum ada data pemain</p>';
+        return;
+      }
+
+      const top10 = gameState.leaderboardData.slice(0, 10);
+      list.innerHTML = top10.map((entry, idx) => {
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+        const heroImg = heroImages[entry.hero] || '';
+        return `
+          <div class="flex items-center gap-3 p-3 rounded-lg ${idx < 3 ? 'bg-yellow-500/20' : 'bg-gray-800/50'} ${idx === 0 ? 'border-2 border-yellow-500' : ''}">
+            <span class="text-2xl w-10 text-center">${medal}</span>
+            <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-gray-600">
+              <img src="${heroImg}" alt="${entry.hero}" class="w-full h-full object-cover" loading="lazy" onerror="this.style.background='#374151';">
+            </div>
+            <div class="flex-1">
+              <p class="font-bold text-white">${entry.player_name}</p>
+              <p class="text-xs text-gray-400">${entry.hero} • ${entry.subject} • ${entry.difficulty}</p>
+            </div>
+            <p class="text-xl font-bold text-yellow-400">${entry.score}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Hero selection
+    function setupHeroSelection() {
+      document.querySelectorAll('.hero-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.hero-card').forEach(c => c.classList.remove('border-4', 'border-yellow-400'));
+          card.classList.add('border-4', 'border-yellow-400');
+          
+          gameState.selectedHero = card.dataset.hero;
+          gameState.selectedSubject = card.dataset.subject;
+          
+          document.getElementById('selected-hero-info').classList.remove('hidden');
+          document.getElementById('selected-hero-name').textContent = gameState.selectedHero;
+          document.getElementById('selected-subject').textContent = gameState.selectedSubject;
+          
+          document.getElementById('btn-to-difficulty').disabled = false;
+        });
+      });
+    }
+
+    // Difficulty selection
+    function setupDifficultySelection() {
+      document.querySelectorAll('.difficulty-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          gameState.difficulty = btn.dataset.difficulty;
+          startGame();
+        });
+      });
+    }
+
+    // Get time for difficulty
+    function getTimeForDifficulty() {
+      switch (gameState.difficulty) {
+        case 'Mudah': return 30;
+        case 'Sedang': return 20;
+        case 'Sulit': return 15;
+        default: return 30;
+      }
+    }
+
+    // Shuffle array
+    function shuffleArray(arr) {
+      const shuffled = [...arr];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    }
+
+    // Start game
+    function startGame() {
+      gameState.currentQuestion = 0;
+      gameState.score = 0;
+      gameState.correctAnswers = 0;
+      
+      const subjectQuestions = questionsBank[gameState.selectedSubject][gameState.difficulty];
+      gameState.questions = shuffleArray(subjectQuestions).slice(0, 10);
+      
+      // Setup game UI
+      document.getElementById('game-player-name').textContent = gameState.playerName;
+      document.getElementById('game-subject').textContent = gameState.selectedSubject;
+      const heroAvatar = document.getElementById('game-hero-avatar').querySelector('img');
+      heroAvatar.src = heroImages[gameState.selectedHero];
+      
+      showScreen('game-screen');
+      displayQuestion();
+    }
+
+    // Display question
+    function displayQuestion() {
+      if (gameState.currentQuestion >= gameState.questions.length) {
+        endGame();
+        return;
+      }
+
+      const q = gameState.questions[gameState.currentQuestion];
+      document.getElementById('question-text').textContent = q.q;
+      document.getElementById('game-score').textContent = gameState.score;
+      document.getElementById('game-question-num').textContent = `${gameState.currentQuestion + 1}/10`;
+      
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+      
+      const shuffledOptions = shuffleArray(q.options);
+      shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn glass-effect p-4 rounded-xl text-lg text-white hover:bg-yellow-500/30 transition-all text-left cursor-pointer';
+        btn.type = 'button';
+        btn.setAttribute('data-option', opt);
+        btn.innerHTML = `
+          <span class="inline-block w-8 h-8 rounded-full bg-yellow-500 text-gray-900 text-center font-bold mr-3">${String.fromCharCode(65 + idx)}</span>
+          ${opt}
+        `;
+        
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const selectedAnswer = btn.getAttribute('data-option');
+          handleAnswer(selectedAnswer, q.answer);
+        });
+        
+        optionsContainer.appendChild(btn);
+      });
+
+      // Start timer
+      gameState.timeLeft = getTimeForDifficulty();
+      updateTimer();
+      startTimer();
+      
+      document.getElementById('feedback').classList.add('hidden');
+    }
+
+    // Update timer
+    function updateTimer() {
+      const maxTime = getTimeForDifficulty();
+      const percentage = (gameState.timeLeft / maxTime) * 100;
+      document.getElementById('timer-text').textContent = gameState.timeLeft;
+      document.getElementById('timer-bar').style.width = percentage + '%';
+      
+      if (percentage > 50) {
+        document.getElementById('timer-bar').className = 'h-full bg-gradient-to-r from-green-500 to-yellow-500 transition-all duration-1000';
+      } else if (percentage > 25) {
+        document.getElementById('timer-bar').className = 'h-full bg-gradient-to-r from-yellow-500 to-orange-500 transition-all duration-1000';
+      } else {
+        document.getElementById('timer-bar').className = 'h-full bg-gradient-to-r from-orange-500 to-red-500 transition-all duration-1000';
+      }
+    }
+
+    // Start timer
+    function startTimer() {
+      clearInterval(gameState.timerInterval);
+      gameState.timerInterval = setInterval(() => {
+        gameState.timeLeft--;
+        updateTimer();
+        
+        if (gameState.timeLeft <= 0) {
+          clearInterval(gameState.timerInterval);
+          handleAnswer(null, gameState.questions[gameState.currentQuestion].answer);
+        }
+      }, 1000);
+    }
+
+    // Handle answer
+    function handleAnswer(selected, correct) {
+      clearInterval(gameState.timerInterval);
+      
+      const feedback = document.getElementById('feedback');
+      const feedbackText = document.getElementById('feedback-text');
+      feedback.classList.remove('hidden');
+      
+      // Disable all buttons and check answers
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.disabled = true;
+        const btnAnswer = btn.getAttribute('data-option');
+        
+        if (btnAnswer === correct) {
+          btn.classList.add('bg-green-500/50', 'border-2', 'border-green-400');
+        } else if (btnAnswer === selected && selected !== correct) {
+          btn.classList.add('bg-red-500/50', 'border-2', 'border-red-400', 'shake');
+        }
+      });
+
+      if (selected === correct) {
+        const timeBonus = Math.floor(gameState.timeLeft * 2);
+        const baseScore = gameState.difficulty === 'Sulit' ? 15 : gameState.difficulty === 'Sedang' ? 10 : 5;
+        const points = baseScore + timeBonus;
+        gameState.score += points;
+        gameState.correctAnswers++;
+        
+        feedbackText.innerHTML = `<span class="text-green-400">✅ BENAR! +${points} poin</span>`;
+        feedback.classList.add('correct-pop');
+      } else {
+        feedbackText.innerHTML = `<span class="text-red-400">❌ SALAH! Jawaban: ${correct}</span>`;
+      }
+
+      setTimeout(() => {
+        feedback.classList.remove('correct-pop');
+        gameState.currentQuestion++;
+        displayQuestion();
+      }, 2000);
+    }
+
+    // End game
+    async function endGame() {
+      clearInterval(gameState.timerInterval);
+      
+      // Show result
+      document.getElementById('result-hero-avatar').querySelector('img').src = heroImages[gameState.selectedHero];
+      document.getElementById('result-player').textContent = gameState.playerName;
+      document.getElementById('result-subject').textContent = `${gameState.selectedHero} • ${gameState.selectedSubject} • ${gameState.difficulty}`;
+      document.getElementById('result-score').textContent = gameState.score;
+      document.getElementById('result-correct').textContent = `${gameState.correctAnswers}/10 Jawaban Benar`;
+      
+      // Determine rank
+      let rankText = '';
+      if (gameState.correctAnswers >= 9) {
+        rankText = '🏆 LEGENDARY!';
+      } else if (gameState.correctAnswers >= 7) {
+        rankText = '⭐ EPIC!';
+      } else if (gameState.correctAnswers >= 5) {
+        rankText = '💪 GREAT!';
+      } else if (gameState.correctAnswers >= 3) {
+        rankText = '👍 GOOD TRY!';
+      } else {
+        rankText = '📚 KEEP LEARNING!';
+      }
+      document.getElementById('result-rank').textContent = rankText;
+      
+      showScreen('result-screen');
+
+      // Save to leaderboard
+      if (window.dataSdk && gameState.leaderboardData.length < 999) {
+        const result = await window.dataSdk.create({
+          player_name: gameState.playerName,
+          hero: gameState.selectedHero,
+          subject: gameState.selectedSubject,
+          difficulty: gameState.difficulty,
+          score: gameState.score,
+          created_at: new Date().toISOString()
+        });
+        
+        if (!result.isOk) {
+          console.error('Failed to save score');
+        }
+      }
+    }
+
+    // Element SDK setup
+    function onConfigChange(cfg) {
+      const title = cfg.game_title || defaultConfig.game_title;
+      document.getElementById('game-title').textContent = title;
+    }
+
+    // Initialize
+    async function init() {
+      // Show splash screen for 6 seconds
+      setTimeout(() => {
+        showScreen('main-menu');
+      }, 6000);
+
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        await window.dataSdk.init(dataHandler);
+      }
+
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities: (cfg) => ({
+            recolorables: [],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ['game_title', cfg.game_title || defaultConfig.game_title]
+          ])
+        });
+        config = window.elementSdk.config;
+        onConfigChange(config);
+      }
+
+      // Setup hero selection
+      setupHeroSelection();
+      setupDifficultySelection();
+
+      // Button handlers
+      document.getElementById('btn-music').addEventListener('click', toggleMusic);
+      
+      document.getElementById('btn-start').addEventListener('click', () => {
+        const name = document.getElementById('player-name').value.trim();
+        if (!name) {
+          document.getElementById('player-name').classList.add('shake');
+          setTimeout(() => document.getElementById('player-name').classList.remove('shake'), 300);
+          return;
+        }
+        gameState.playerName = name;
+        showScreen('objectives-screen');
+      });
+
+      document.getElementById('btn-leaderboard').addEventListener('click', () => {
+        showScreen('leaderboard-screen');
+      });
+
+      document.getElementById('btn-to-heroes').addEventListener('click', () => {
+        showScreen('hero-screen');
+      });
+
+      document.getElementById('btn-to-difficulty').addEventListener('click', () => {
+        if (gameState.selectedHero) {
+          showScreen('difficulty-screen');
+        }
+      });
+
+      document.getElementById('btn-back-hero').addEventListener('click', () => {
+        showScreen('hero-screen');
+      });
+
+      document.getElementById('btn-play-again').addEventListener('click', () => {
+        showScreen('difficulty-screen');
+      });
+
+      document.getElementById('btn-to-menu').addEventListener('click', () => {
+        gameState.selectedHero = null;
+        gameState.selectedSubject = null;
+        document.querySelectorAll('.hero-card').forEach(c => c.classList.remove('border-4', 'border-yellow-400'));
+        document.getElementById('selected-hero-info').classList.add('hidden');
+        document.getElementById('btn-to-difficulty').disabled = true;
+        showScreen('main-menu');
+      });
+
+      document.getElementById('btn-back-menu').addEventListener('click', () => {
+        showScreen('main-menu');
+      });
+    }
+
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d2f8e258325fce4',t:'MTc3MTk0MjMxOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
